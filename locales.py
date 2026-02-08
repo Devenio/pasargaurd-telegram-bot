@@ -1,0 +1,72 @@
+LANGUAGES = {
+    "en": {
+        "welcome": "👋 Welcome! Please select your language:",
+        "language_set": "✅ Language set to English.",
+        "login_prompt": "🔐 Please login to your panel.\n\nEnter your **Username**:",
+        "enter_password": "🔑 **Username:** `{username}`\n\nNow enter your **Password**:",
+        "login_success": "✅ **Login Successful!**\n\nWelcome, `{username}`.",
+        "login_failed": "❌ Login failed. Please check your credentials and try again.",
+        "main_menu": "🏠 **Main Menu**\n\nSelect an option:",
+        "btn_buy": "🛍️ Buy Subscription",
+        "btn_manage": "👥 Manage Users",
+        "btn_profile": "👤 My Profile",
+        "btn_system": "📊 System Status",
+        "btn_logout": "🚪 Logout",
+        "user_list": "👥 **Your Users**",
+        "create_user": "➕ Create User",
+        "enter_new_username": "📝 Enter new username:",
+        "enter_limit": "💾 Enter Data Limit (GB) (0 for unlimited):",
+        "enter_expiry": "📅 Enter Days until expiration:",
+        "user_created": "✅ User `{username}` created successfully!",
+        "error_fetch": "❌ Error fetching data.",
+        "confirm_delete": "⚠️ Delete user `{username}`?",
+        "deleted": "✅ User deleted.",
+        "renewed": "✅ User renewed.",
+        "reset": "✅ Usage reset.",
+        "back": "🔙 Back",
+        "cancel": "❌ Cancel",
+        "next": "Next ➡️",
+        "prev": "⬅️ Prev",
+        "status_active": "Active",
+        "status_disabled": "Disabled",
+        "unlimited": "Unlimited"
+    },
+    "fa": {
+        "welcome": "👋 خوش آمدید! لطفا زبان خود را انتخاب کنید:",
+        "language_set": "✅ زبان فارسی انتخاب شد.",
+        "login_prompt": "🔐 لطفا وارد پنل خود شوید.\n\n**نام کاربری** خود را وارد کنید:",
+        "enter_password": "🔑 **نام کاربری:** `{username}`\n\nحالا **رمز عبور** را وارد کنید:",
+        "login_success": "✅ **ورود موفق!**\n\nخوش آمدید، `{username}`.",
+        "login_failed": "❌ ورود ناموفق بود. لطفا مشخصات را چک کنید.",
+        "main_menu": "🏠 **منوی اصلی**\n\nیک گزینه انتخاب کنید:",
+        "btn_buy": "🛍️ خرید سرویس",
+        "btn_manage": "👥 مدیریت کاربران",
+        "btn_profile": "👤 پروفایل من",
+        "btn_system": "📊 وضعیت سیستم",
+        "btn_logout": "🚪 خروج",
+        "user_list": "👥 **کاربران شما**",
+        "create_user": "➕ ساخت کاربر",
+        "enter_new_username": "📝 نام کاربری جدید را وارد کنید:",
+        "enter_limit": "💾 حجم بسته (گیگابایت) (0 برای نامحدود):",
+        "enter_expiry": "📅 تعداد روز اعتبار:",
+        "user_created": "✅ کاربر `{username}` با موفقیت ساخته شد!",
+        "error_fetch": "❌ خطا در دریافت اطلاعات.",
+        "confirm_delete": "⚠️ آیا از حذف کاربر `{username}` اطمینان دارید؟",
+        "deleted": "✅ کاربر حذف شد.",
+        "renewed": "✅ کاربر تمدید شد.",
+        "reset": "✅ حجم مصرفی ریست شد.",
+        "back": "🔙 بازگشت",
+        "cancel": "❌ لغو",
+        "next": "بعدی ➡️",
+        "prev": "⬅️ قبلی",
+        "status_active": "فعال",
+        "status_disabled": "غیرفعال",
+        "unlimited": "نامحدود"
+    }
+}
+
+def get_text(lang, key, **kwargs):
+    text = LANGUAGES.get(lang, LANGUAGES['en']).get(key, key)
+    if kwargs:
+        return text.format(**kwargs)
+    return text
